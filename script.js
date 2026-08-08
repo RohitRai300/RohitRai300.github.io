@@ -239,26 +239,39 @@ function initPageLoadAnimation() {
 }
 
 // ==================== TYPEWRITER EFFECT FOR TITLES ==================== 
-function initTypewriterEffect() {
-    const mainTitle = document.querySelector('.main-title');
-    
-    if (mainTitle) {
-        const text = mainTitle.textContent;
-        mainTitle.textContent = '';
-        let index = 0;
-        
-        const type = () => {
-            if (index < text.length) {
-                mainTitle.textContent += text.charAt(index);
-                index++;
-                setTimeout(type, 30);
-            }
-        };
-        
-        // Start after a delay
-        setTimeout(type, 500);
+// function initTypewriterEffect() {
+//     const mainTitle = document.querySelector('.main-title');
+//
+//     if (mainTitle) {
+//         const text = mainTitle.textContent;
+//         mainTitle.textContent = '';
+//         let index = 0;
+//
+//         const type = () => {
+//             if (index < text.length) {
+//                 mainTitle.textContent += text.charAt(index);
+//                 index++;
+//                 setTimeout(type, 30);
+//             }
+//         };
+//
+//         // Start after a delay
+//         setTimeout(type, 500);
+//     }
+// }
+const name = "Rohit Rai";
+const target = document.getElementById("typed-name");
+
+let i = 0;
+
+function typeName() {
+    if (i < name.length) {
+        target.textContent += name.charAt(i);
+        i++;
+        setTimeout(typeName, 150);
     }
 }
+
 
 // ==================== SKILL CARD HOVER EFFECTS ==================== 
 function initSkillCardEffects() {
@@ -295,7 +308,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initNavbarEffect();
     initCursorGlow();
     initStarsBackground();
-    initTypewriterEffect();
+    typeName();
+    // initTypewriterEffect();
     initSkillCardEffects();
     
     // Reduced parallax effect on scroll
